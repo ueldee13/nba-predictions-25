@@ -170,11 +170,39 @@
 
     <script>
         // --- DATA ---
-        const teams = { "Eastern": { "Atlantic": ["Boston Celtics", "Brooklyn Nets", "New York Knicks", "Philadelphia 76ers", "Toronto Raptors"], "Central": ["Chicago Bulls", "Cleveland Cavaliers", "Detroit Pistons", "Indiana Pacers", "Milwaukee Bucks"], "Southeast": ["Atlanta Hawks", "Charlotte Hornets", "Miami Heat", "Orlando Magic", "Washington Wizards"] }, "Western": { "Northwest": ["Denver Nuggets", "Minnesota Timberwolves", "Oklahoma City Thunder", "Portland Trail Blazers", "Utah Jazz"], "Pacific": ["Golden State Warriors", "Los Angeles Clippers", "Los Angeles Lakers", "Phoenix Suns", "Sacramento Kings"], "Southwest": ["Dallas Mavericks", "Houston Rockets", "Memphis Grizzlies", "New Orleans Pelicans", "San Antonio Spurs"] } };
-        const teamLogos = { 'Atlanta Hawks': 'atl', 'Boston Celtics': 'bos', 'Brooklyn Nets': 'bkn', 'Charlotte Hornets': 'cha', 'Chicago Bulls': 'chi', 'Cleveland Cavaliers': 'cle', 'Dallas Mavericks': 'dal', 'Denver Nuggets': 'den', 'Detroit Pistons': 'det', 'Golden State Warriors': 'gs', 'Houston Rockets': 'hou', 'Indiana Pacers': 'ind', 'Los Angeles Clippers': 'lac', 'Los Angeles Lakers': 'lal', 'Memphis Grizzlies': 'mem', 'Miami Heat': 'mia', 'Milwaukee Bucks': 'mil', 'Minnesota Timberwolves': 'min', 'New Orleans Pelicans': 'no', 'New York Knicks': 'ny', 'Oklahoma City Thunder': 'okc', 'Orlando Magic': 'orl', 'Philadelphia 76ers': 'phi', 'Phoenix Suns': 'phx', 'Portland Trail Blazers': 'por', 'Sacramento Kings': 'sac', 'San Antonio Spurs': 'sa', 'Toronto Raptors': 'tor', 'Utah Jazz': 'utah', 'Washington Wizards': 'wsh' };
-        const teamColors = {
-            'Atlanta Hawks': ['#E03A3E', '#C1D32F'], 'Boston Celtics': ['#007A33', '#BA9653'], 'Brooklyn Nets': ['#000000', '#FFFFFF'], 'Charlotte Hornets': ['#1D1160', '#00788C'], 'Chicago Bulls': ['#CE1141', '#000000'], 'Cleveland Cavaliers': ['#860038', '#041E42'], 'Dallas Mavericks': ['#00538C', '#002B5e'], 'Denver Nuggets': ['#0E2240', '#FEC524'], 'Detroit Pistons': ['#C8102E', '#006BB6'], 'Golden State Warriors': ['#006BB6', '#FDB927'], 'Houston Rockets': ['#CE1141', '#000000'], 'Indiana Pacers': ['#002D62', '#FDBB30'], 'Los Angeles Clippers': ['#C8102E', '#1D428A'], 'Los Angeles Lakers': ['#552583', '#FDB927'], 'Memphis Grizzlies': ['#5D76A9', '#12173F'], 'Miami Heat': ['#98002E', '#F9A01B'], 'Milwaukee Bucks': ['#00471B', '#EEE1C6'], 'Minnesota Timberwolves': ['#0C2340', '#236192'], 'New Orleans Pelicans': ['#0C2340', ' #C8102E'], 'New York Knicks': ['#006BB6', '#F58426'], 'Oklahoma City Thunder': ['#007AC1', '#EF3B24'], 'Orlando Magic': ['#0077C0', '#000000'], 'Philadelphia 76ers': ['#006BB6', '#ED174C'], 'Phoenix Suns': ['#1D1160', '#E56020'], 'Portland Trail Blazers': ['#E03A3E', '#000000'], 'Sacramento Kings': ['#5A2D81', '#63727A'], 'San Antonio Spurs': ['#C4CED3', '#000000'], 'Toronto Raptors': ['#CE1141', '#000000'], 'Utah Jazz': ['#002B5C', '#00471B'], 'Washington Wizards': ['#002B5C', '#E31837']
+        const teamData = {
+            '1610612737': { name: 'Atlanta Hawks', conference: 'Eastern', colors: ['#E03A3E', '#C1D32F'] },
+            '1610612738': { name: 'Boston Celtics', conference: 'Eastern', colors: ['#007A33', '#BA9653'] },
+            '1610612751': { name: 'Brooklyn Nets', conference: 'Eastern', colors: ['#000000', '#FFFFFF'] },
+            '1610612766': { name: 'Charlotte Hornets', conference: 'Eastern', colors: ['#1D1160', '#00788C'] },
+            '1610612741': { name: 'Chicago Bulls', conference: 'Eastern', colors: ['#CE1141', '#000000'] },
+            '1610612739': { name: 'Cleveland Cavaliers', conference: 'Eastern', colors: ['#860038', '#041E42'] },
+            '1610612742': { name: 'Dallas Mavericks', conference: 'Western', colors: ['#00538C', '#002B5e'] },
+            '1610612743': { name: 'Denver Nuggets', conference: 'Western', colors: ['#0E2240', '#FEC524'] },
+            '1610612765': { name: 'Detroit Pistons', conference: 'Eastern', colors: ['#C8102E', '#006BB6'] },
+            '1610612744': { name: 'Golden State Warriors', conference: 'Western', colors: ['#006BB6', '#FDB927'] },
+            '1610612745': { name: 'Houston Rockets', conference: 'Western', colors: ['#CE1141', '#000000'] },
+            '1610612754': { name: 'Indiana Pacers', conference: 'Eastern', colors: ['#002D62', '#FDBB30'] },
+            '1610612746': { name: 'LA Clippers', conference: 'Western', colors: ['#C8102E', '#1D428A'] },
+            '1610612747': { name: 'Los Angeles Lakers', conference: 'Western', colors: ['#552583', '#FDB927'] },
+            '1610612763': { name: 'Memphis Grizzlies', conference: 'Western', colors: ['#5D76A9', '#12173F'] },
+            '1610612748': { name: 'Miami Heat', conference: 'Eastern', colors: ['#98002E', '#F9A01B'] },
+            '1610612749': { name: 'Milwaukee Bucks', conference: 'Eastern', colors: ['#00471B', '#EEE1C6'] },
+            '1610612750': { name: 'Minnesota Timberwolves', conference: 'Western', colors: ['#0C2340', '#236192'] },
+            '1610612740': { name: 'New Orleans Pelicans', conference: 'Western', colors: ['#0C2340', '#C8102E'] },
+            '1610612752': { name: 'New York Knicks', conference: 'Eastern', colors: ['#006BB6', '#F58426'] },
+            '1610612760': { name: 'Oklahoma City Thunder', conference: 'Western', colors: ['#007AC1', '#EF3B24'] },
+            '1610612753': { name: 'Orlando Magic', conference: 'Eastern', colors: ['#0077C0', '#000000'] },
+            '1610612755': { name: 'Philadelphia 76ers', conference: 'Eastern', colors: ['#006BB6', '#ED174C'] },
+            '1610612756': { name: 'Phoenix Suns', conference: 'Western', colors: ['#1D1160', '#E56020'] },
+            '1610612757': { name: 'Portland Trail Blazers', conference: 'Western', colors: ['#E03A3E', '#000000'] },
+            '1610612758': { name: 'Sacramento Kings', conference: 'Western', colors: ['#5A2D81', '#63727A'] },
+            '1610612759': { name: 'San Antonio Spurs', conference: 'Western', colors: ['#C4CED3', '#000000'] },
+            '1610612761': { name: 'Toronto Raptors', conference: 'Eastern', colors: ['#CE1141', '#000000'] },
+            '1610612762': { name: 'Utah Jazz', conference: 'Western', colors: ['#002B5C', '#00471B'] },
+            '1610612764': { name: 'Washington Wizards', conference: 'Eastern', colors: ['#002B5C', '#E31837'] }
         };
+        const teamNameToIdMap = Object.entries(teamData).reduce((acc, [id, data]) => { acc[data.name] = id; return acc; }, {});
         let selectedNbaChampion = '';
         const apiKey = ""; // The Canvas environment will provide the key.
 
@@ -191,20 +219,23 @@
         const awardInputs = document.querySelectorAll('input[data-award]');
 
         // --- FUNCTIONS ---
-        function populateSelect(selectElement, teamList, placeholder) {
+        function populateSelect(selectElement, teams, placeholder) {
             selectElement.innerHTML = `<option value="" disabled selected>${placeholder}</option>`;
-            teamList.forEach(team => {
+            teams.forEach(team => {
                 const option = document.createElement('option');
-                option.value = team;
-                option.textContent = team;
+                option.value = team.id;
+                option.textContent = team.name;
                 selectElement.appendChild(option);
             });
         }
 
-        function getLogoUrl(teamName) {
-            if (!teamName) return '';
-            const teamAbbr = teamLogos[teamName];
-            return teamAbbr ? `https://a.espncdn.com/i/teamlogos/nba/500/${teamAbbr}.png` : '';
+        function getTeamById(id) {
+            return teamData[id];
+        }
+
+        function getLogoUrl(teamId) {
+            if (!teamId) return '';
+            return `https://cdn.nba.com/logos/nba/${teamId}/primary/L/logo.svg`;
         }
 
         function showMessage(text, isError = false) {
@@ -216,40 +247,42 @@
         }
 
         function updateChampionSelector() {
-            const eastChamp = eastChampionSelect.value;
-            const westChamp = westChampionSelect.value;
+            const eastChampId = eastChampionSelect.value;
+            const westChampId = westChampionSelect.value;
             
-            if (selectedNbaChampion && selectedNbaChampion !== eastChamp && selectedNbaChampion !== westChamp) {
+            if (selectedNbaChampion && selectedNbaChampion !== eastChampId && selectedNbaChampion !== westChampId) {
                 selectedNbaChampion = '';
                 champBtn1.classList.remove('active');
                 champBtn2.classList.remove('active');
             }
             
-            updateButton(champBtn1, eastChamp, 'Select East Champ');
-            updateButton(champBtn2, westChamp, 'Select West Champ');
+            updateButton(champBtn1, eastChampId, 'Select East Champ');
+            updateButton(champBtn2, westChampId, 'Select West Champ');
         }
 
-        function updateButton(btn, teamName, placeholder) {
-            if (teamName) {
-                btn.innerHTML = `<img src="${getLogoUrl(teamName)}" alt="${teamName}" class="w-8 h-8 object-contain"><span>${teamName}</span>`;
-                btn.dataset.team = teamName;
+        function updateButton(btn, teamId, placeholder) {
+            const team = getTeamById(teamId);
+            if (team) {
+                btn.innerHTML = `<img src="${getLogoUrl(teamId)}" alt="${team.name}" class="w-8 h-8 object-contain"><span>${team.name}</span>`;
+                btn.dataset.teamId = teamId;
                 btn.disabled = false;
                 btn.classList.remove('text-gray-500');
             } else {
                 btn.innerHTML = `<span>${placeholder}</span>`;
-                btn.dataset.team = '';
+                btn.dataset.teamId = '';
                 btn.disabled = true;
                 btn.classList.add('text-gray-500');
             }
         }
 
-        function applyGradient(elementId, teamName) {
+        function applyGradient(elementId, teamId) {
             const el = document.getElementById(elementId);
             if (!el) return;
-            const colors = teamColors[teamName] || ['#374151', '#1f2937']; // Default dark gray gradient
+            const team = getTeamById(teamId);
+            const colors = team ? team.colors : ['#374151', '#1f2937'];
             el.style.background = `linear-gradient(135deg, ${colors[0]} 0%, ${colors[1]} 100%)`;
         }
-
+        
         function toggleButtonLoading(button, isLoading) {
             if (isLoading) {
                 button.disabled = true;
@@ -290,8 +323,8 @@
                 
                 const validatedTeamMap = {};
                 for (const playerName in teamMap) {
-                    const foundTeam = teamMap[playerName];
-                    validatedTeamMap[playerName] = teamLogos[foundTeam] ? foundTeam : null;
+                    const teamName = teamMap[playerName];
+                    validatedTeamMap[playerName] = teamNameToIdMap[teamName] || null;
                 }
                 return validatedTeamMap;
 
@@ -325,27 +358,25 @@
                 }
             });
 
-            const playerTeamMap = await fetchPlayerTeamsInBulk(playerNamesToFetch);
+            const playerTeamIdMap = await fetchPlayerTeamsInBulk(playerNamesToFetch);
 
             awardInputs.forEach(input => {
                 const playerName = input.value.trim();
                 const award = input.dataset.award;
                 if (playerName) {
-                    predictions[award] = { name: playerName, team: playerTeamMap[playerName] || null };
+                    predictions[award] = { name: playerName, teamId: playerTeamIdMap[playerName] || null };
                 } else {
-                    predictions[award] = { name: 'N/A', team: null };
+                    predictions[award] = { name: 'N/A', teamId: null };
                 }
             });
             
-            // Update card text and logos for champions
-            document.getElementById('output-east').textContent = predictions.east;
+            document.getElementById('output-east').textContent = getTeamById(predictions.east).name;
             document.getElementById('logo-east').src = getLogoUrl(predictions.east);
-            document.getElementById('output-west').textContent = predictions.west;
+            document.getElementById('output-west').textContent = getTeamById(predictions.west).name;
             document.getElementById('logo-west').src = getLogoUrl(predictions.west);
-            document.getElementById('output-nba').textContent = predictions.nba;
+            document.getElementById('output-nba').textContent = getTeamById(predictions.nba).name;
             document.getElementById('logo-nba').src = getLogoUrl(predictions.nba);
 
-            // Update individual awards on card
             Object.keys(predictions).forEach(key => {
                 if (typeof predictions[key] === 'object' && predictions[key] !== null) {
                     const outputEl = document.getElementById(`output-${key}`);
@@ -354,19 +385,18 @@
                     }
                     const logoEl = document.getElementById(`logo-${key}`);
                     if (logoEl) {
-                        logoEl.src = getLogoUrl(predictions[key].team);
-                        logoEl.style.display = predictions[key].team ? 'block' : 'none';
+                        logoEl.src = getLogoUrl(predictions[key].teamId);
+                        logoEl.style.display = predictions[key].teamId ? 'block' : 'none';
                     }
-                    applyGradient(`card-${key}`, predictions[key].team);
+                    applyGradient(`card-${key}`, predictions[key].teamId);
                 }
             });
 
-            // Apply gradients for champions
             applyGradient('card-east', predictions.east);
             applyGradient('card-west', predictions.west);
             
             const nbaCard = document.getElementById('card-nba');
-            const nbaColors = teamColors[predictions.nba] || ['#374151', '#1f2937'];
+            const nbaColors = getTeamById(predictions.nba).colors || ['#374151', '#1f2937'];
             nbaCard.style.background = `linear-gradient(135deg, ${nbaColors[0]} 0%, ${nbaColors[1]} 100%)`;
             
             predictionForm.classList.add('hidden');
@@ -382,8 +412,8 @@
         }
 
         function downloadImage() {
-            html2canvas(document.getElementById('prediction-output'), {
-                scale: 3, useCORS: true, backgroundColor: '#111827'
+            html2canvas(document.getElementById('prediction-card'), {
+                scale: 3, useCORS: true, backgroundColor: '#1f2937'
             }).then(canvas => {
                 const link = document.createElement('a');
                 link.download = 'nba-predictions-2026.png';
@@ -393,8 +423,13 @@
         }
 
         function initialize() {
-            populateSelect(eastChampionSelect, Object.values(teams.Eastern).flat().sort(), 'Select East Champ');
-            populateSelect(westChampionSelect, Object.values(teams.Western).flat().sort(), 'Select West Champ');
+            const allTeams = Object.entries(teamData).map(([id, data]) => ({ id, name: data.name })).sort((a, b) => a.name.localeCompare(b.name));
+            const eastTeams = allTeams.filter(t => teamData[t.id].conference === 'Eastern');
+            const westTeams = allTeams.filter(t => teamData[t.id].conference === 'Western');
+
+            populateSelect(eastChampionSelect, eastTeams, 'Select East Champ');
+            populateSelect(westChampionSelect, westTeams, 'Select West Champ');
+            
             updateChampionSelector();
         }
 
@@ -406,13 +441,13 @@
         westChampionSelect.addEventListener('change', updateChampionSelector);
         champBtn1.addEventListener('click', () => {
             if (champBtn1.disabled) return;
-            selectedNbaChampion = champBtn1.dataset.team;
+            selectedNbaChampion = champBtn1.dataset.teamId;
             champBtn1.classList.add('active');
             champBtn2.classList.remove('active');
         });
         champBtn2.addEventListener('click', () => {
              if (champBtn2.disabled) return;
-            selectedNbaChampion = champBtn2.dataset.team;
+            selectedNbaChampion = champBtn2.dataset.teamId;
             champBtn2.classList.add('active');
             champBtn1.classList.remove('active');
         });
